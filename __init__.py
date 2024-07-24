@@ -1,3 +1,4 @@
+#coding:utf-8
 # try is off
 import struct
 import json

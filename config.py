@@ -1,3 +1,4 @@
+#coding:utf-8
 class key_stat:
     enable = 0
     disable = 1
