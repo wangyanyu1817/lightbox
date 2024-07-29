@@ -4,9 +4,11 @@ import struct
 import json
 from .config import *
 from wiringpi import *
-from tcp_bus import tcp_client
+from .tcp_bus import tcp_client
 # from pyb import UART, Pin, delay, LED
 # from sn74 import Sn74
+from log import *
+print = logger.info
 
 # 自动门输入输出有效电平是低电平
 led_map = [
@@ -114,7 +116,7 @@ class LightCtrl(object):
         self.datapool['address'] = addr
 
         socket = tcp_client(ip, port)
-        socket.register_recv(self)
+        socket.register_dev(self)
         socket.start()
 
         self.com = socket

@@ -9,7 +9,9 @@ from types import MethodType
 from socketserver import BaseRequestHandler, TCPServer
 import socketserver
 from asyncio.tasks import sleep
+from log import *
 
+print = logger.info
 
 # 2021年9月11日 16点57分 加人mqtt 以及线程退出 未测试
 # 2021年9月15日 09点26分 加入接收超时设置 未测试
@@ -20,6 +22,7 @@ from asyncio.tasks import sleep
 # 2021年10月15日 08点58分 测试分支，创建move-alarm并合并
 # 1 2 3 456 789
 
+print=logger.debug
 class ClientSession(threading.Thread):
     async def get(self, host, port):
         reader, writeer = await asyncio.open_connection(
