@@ -13,25 +13,25 @@ print = logger.info
 # 自动门输入输出有效电平是低电平
 led_map = [
     # 数据池索引        标号        描述      实例 状态
-    [0,              3,    'led1',      None,  0],
+    [0,             3,    'led1',      None,  0],
     [1,            1,    'led2',      None,  0],
     [2,         11,    'led3',      None,  0],
-    [3,            9,    'led4',      None,  0],
-    # [4,             'Y2',    'led5',      None,  0],
-    # [5,            'X17',    'led6',      None,  0],
-    # [6,           'X6',    'led7',      None,  0],  # a
-    # [7,         'X10',   'led8',      None,  0],  # b # 复位占用
+    [3,           9,    'led4',      None,  0],
+    [4,             12,    'led5',      None,  0],
+    [5,            14,    'led6',      None,  0],
+    [6,           17,    'led7',      None,  0],  # a
+    [7,         19,   'led8',      None,  0],  # b # 复位占用
 ]
 key_map = [
     # 数据池索引        标号        描述      实例 状态
-    [ 0,              4,    'key1',      None,  0],
+    [ 0,             4,    'key1',      None,  0],
     [ 1,            2,    'key2',      None,  0],
     [ 2,         10,    'key3',      None,  0],
-    [ 3,            8,    'key4',      None,  0],
-    # [ 4,             'X8',    'led5',      None,  0],
-    # [ 5,            'X7',    'led6',      None,  0],
-    # [ 6,           'X6',    'led7',      None,  0],  # a
-    # [ 7,         'X5',   'led8',      None,  0],  # b # 复位占用
+    [ 3,           8,    'key4',      None,  0],
+    [ 4,            13,    'led5',      None,  0],
+    [ 5,            15,    'led6',      None,  0],
+    [ 6,           16,    'led7',      None,  0],  # a
+    [ 7,         18,   'led8',      None,  0],  # b # 复位占用
 ]
 
 comm_map = [
