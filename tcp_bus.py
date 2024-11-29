@@ -185,7 +185,8 @@ class tcp_client(threading.Thread):
 
     def send_msg(self, msg):
         try:
-            self.sock.sendall(msg)
+            if self.is_conn() == True:
+                self.sock.sendall(msg)
         except Exception as e:
             print('send_msg faile err:{}'.format(e))
             self.stat = tcp_stat.dis_connect
