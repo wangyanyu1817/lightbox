@@ -20,7 +20,7 @@ datapool = {
     'pulse_enable':0,
     'address':0,
     # 'key_cnt': [0] * button_cnt, # 长短按
-    # 'last_key': [0] * button_cnt, # 翻转按
+    'last_key': [0] * button_cnt, # 翻转按
     'key': [0] * button_cnt,
     'led': [0] * button_cnt,
     # 'last_state': [led_stat.dark] * button_cnt,

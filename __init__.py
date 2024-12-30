@@ -4,6 +4,7 @@ import struct
 import json
 from .config import *
 from wiringpi import *
+from threading import Thread, Event
 from .tcp_bus import tcp_client
 # from pyb import UART, Pin, delay, LED
 # from sn74 import Sn74
@@ -105,8 +106,10 @@ class COMMAND:
     dark= 0xEE # 灭灯请求和灭灯应答功能码
     reset= 0xE0
 
-class LightCtrl(object):
+class LightCtrl(Thread):
     def __init__(self, addr, ip, port):
+        print("Lightbox __init__")
+        Thread.__init__(self)
         self.datapool = datapool
         self.ticks = self.datapool['feq']
         self.max_tick = self.datapool['feq']
@@ -124,13 +127,13 @@ class LightCtrl(object):
     def handle(self, datapool):
         '''uart report'''
         # 接收
-        self.recv(datapool)                
+        # self.recv(datapool)                
         if self.ticks != 0:
             self.ticks = self.ticks - 1
             return
         self.ticks = self.max_tick
         data = LightCtrl.protocol_producer(datapool['address'], COMMAND.state, self.box_state(), self.key_state())
-        print("send ", [hex(i) for i in data])
+        print("send {}".format( [hex(i) for i in data]))
         #print(datapool)
         #datapool['state'][0] = led_stat.enable # 模拟开门信号
         #datapool['state'][2] = led_stat.enable # 模拟关门信号
@@ -183,26 +186,26 @@ class LightCtrl(object):
         elif type(indexs) == int:
             data |= (1 << indexs)
         else:
-            print("args check failed",indexs)
+            print("args check failed {}".format(indexs))
         return data
 
     def recv_handle(self, data):
         # data = self.com[3].read(box_dir_down_length + 2)
-        print("recv ", [hex(i) for i in data])
+        print("recv {}".format( [hex(i) for i in data]))
         if data[0] != box_dir_down_head or data[1] != box_dir_down_length:
-            print("wifi recv failed head", [hex(i) for i in data])
+            print("wifi recv failed head {}".format( [hex(i) for i in data]))
             return
         if len(data) != box_dir_down_length + 2:
-            print("wifi recv failed len", [hex(i) for i in data])
+            print("wifi recv failed len {}".format( [hex(i) for i in data]))
             return
         if data[2] != datapool['address']:
-            print("wifi recv failed address", [hex(i) for i in data])
+            print("wifi recv failed address {}".format( [hex(i) for i in data]))
             return
         xor = 0
         for i in data[1:-1]:
             xor ^= i
         if data[-1] != xor:
-            print("wifi recv failed xor", [hex(i) for i in data])
+            print("wifi recv failed xor {}".format( [hex(i) for i in data]))
             return
         for i in range(button_cnt):
             if data[5] & (0x01 << i):
@@ -233,12 +236,12 @@ class LightCtrl(object):
                 #     datapool['last_state'][i] = datapool['state'][i]
                 key_handle(datapool, key_map)
                 led_handle(datapool, led_map)
-                self.handle()
+                self.handle(datapool)
                 
     #             print(datapool)
                 
             except Exception as e:
-                print("callbox handler error ", e)
+                print("callbox handler error {}".format( e))
 
 if __name__ == "__main__":
 
