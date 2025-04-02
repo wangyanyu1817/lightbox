@@ -22,7 +22,7 @@ print = logger.info
 # 2021年10月15日 08点58分 测试分支，创建move-alarm并合并
 # 1 2 3 456 789
 
-print=logger.debug
+# print=logger.debug
 class ClientSession(threading.Thread):
     async def get(self, host, port):
         reader, writeer = await asyncio.open_connection(
@@ -92,6 +92,7 @@ class EchoHandler(BaseRequestHandler):
 class tcp_client(threading.Thread):
     def __init__(self, ip, port):
         threading.Thread.__init__(self, daemon=True)
+        print("tcp client init\n")
         self.dev = None
         self.recv_handle = None
         self.stat = tcp_stat.init
@@ -123,6 +124,7 @@ class tcp_client(threading.Thread):
         if self.stat in [tcp_stat.connect, tcp_stat.init]:
             return self.stat
         while True:
+            print("tcp client do connect\n")
             try:
                 self.sock.close()
                 self.creat_sock()
@@ -131,14 +133,14 @@ class tcp_client(threading.Thread):
                 self.sock.connect((self.host, self.port))
                 # 接收超时时间
                 self.sock.settimeout(5)
-                print('client start connect to host/port:{}/{}'.format(self.host, self.port))
+                print('client start connect to host/port:{}/{}\n'.format(self.host, self.port))
                 return tcp_stat.connect
             except Exception as e:
-                print('do connect to {}:{}error:{}'.format(self.host, self.port, str(e)))
+                print('do connect to {}:{}error:{}\n'.format(self.host, self.port, str(e)))
             time.sleep(1)
 
     def run(self):
-        print("tcp thread start")
+        print("tcp thread start\n")
         self.stat = self.doConnect()
         while True:
             if self.stat == tcp_stat.close:
@@ -187,6 +189,8 @@ class tcp_client(threading.Thread):
         try:
             if self.is_conn() == True:
                 self.sock.sendall(msg)
+            else:
+                print("tcp not connect\n")
         except Exception as e:
             print('send_msg faile err:{}'.format(e))
             self.stat = tcp_stat.dis_connect

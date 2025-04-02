@@ -137,7 +137,7 @@ class LightCtrl(Thread):
         #print(datapool)
         #datapool['state'][0] = led_stat.enable # 模拟开门信号
         #datapool['state'][2] = led_stat.enable # 模拟关门信号
-        self.com[3].send_msg(data)
+        self.com.send_msg(data)
 
     def protocol_producer(address, cmd, value2, value3):
         assert  cmd in [COMMAND.state, COMMAND.dark]
